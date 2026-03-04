@@ -1,0 +1,1471 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eid Mubarak 2026 — Greeting Card Collection</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Noto+Naskh+Arabic:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A96E;
+    --gold-light: #E8D5A8;
+    --gold-dark: #8B6914;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cormorant Garamond', serif;
+    background: #0A0A0F;
+    color: #F5F0E8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ======== HEADER ======== */
+  .collection-header {
+    text-align: center;
+    padding: 60px 20px 20px;
+    position: relative;
+  }
+
+  .collection-header .bismillah {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    color: var(--gold);
+    direction: rtl;
+    margin-bottom: 12px;
+    opacity: 0.85;
+  }
+
+  .collection-header::after {
+    content: '';
+    display: block;
+    width: 120px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    margin: 24px auto 0;
+  }
+
+  .collection-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    color: var(--gold-light);
+    margin-bottom: 8px;
+  }
+
+  .collection-header .arabic-title {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    color: var(--gold);
+    margin-bottom: 16px;
+    direction: rtl;
+  }
+
+  .collection-header .subtitle {
+    font-size: 1.05rem;
+    font-weight: 300;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  .sunnah-note {
+    max-width: 700px;
+    margin: 28px auto 10px;
+    text-align: center;
+    font-family: 'Amiri', serif;
+    font-size: 1rem;
+    color: #9A8E7E;
+    line-height: 1.8;
+    padding: 0 20px;
+    font-style: italic;
+  }
+
+  .sunnah-note .arabic-hadith {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    direction: rtl;
+    font-size: 1.15rem;
+    color: var(--gold);
+    display: block;
+    margin-bottom: 6px;
+    font-style: normal;
+  }
+
+  /* ======== SAVE TOOLBAR ======== */
+  .save-toolbar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    background: rgba(10,10,15,0.95);
+    backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(201,169,110,0.2);
+    padding: 12px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    transform: translateY(100%);
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+  }
+
+  .save-toolbar.visible { transform: translateY(0); }
+
+  .save-toolbar .selected-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.9rem;
+    color: var(--gold-light);
+    letter-spacing: 0.08em;
+  }
+
+  .save-btn {
+    font-family: 'Cormorant Garamond', serif;
+    padding: 10px 24px;
+    border: 1px solid var(--gold);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--gold-light);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+  .save-btn:hover {
+    background: var(--gold);
+    color: #0A0A0F;
+  }
+
+  .save-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+
+  .save-btn.saving {
+    pointer-events: none;
+    opacity: 0.6;
+  }
+
+  .save-all-btn {
+    background: rgba(201,169,110,0.15);
+  }
+
+  .close-toolbar-btn {
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 1.4rem;
+    cursor: pointer;
+    line-height: 1;
+    padding: 4px 8px;
+  }
+
+  .close-toolbar-btn:hover { color: var(--gold); }
+
+  /* Toast Notification */
+  .toast {
+    position: fixed;
+    top: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-80px);
+    background: rgba(201,169,110,0.95);
+    color: #0A0A0F;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding: 12px 28px;
+    border-radius: 10px;
+    z-index: 2000;
+    transition: transform 0.4s cubic-bezier(0.23,1,0.32,1);
+    box-shadow: 0 8px 30px rgba(0,0,0,0.4);
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ======== CARDS GRID ======== */
+  .cards-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 30px 20px 120px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 36px;
+  }
+
+  /* ======== CARD WRAPPER (holds card + buttons) ======== */
+  .card-wrapper {
+    position: relative;
+    animation: cardReveal 0.8s ease-out both;
+  }
+  .card-wrapper:nth-child(1) { animation-delay: 0.1s; }
+  .card-wrapper:nth-child(2) { animation-delay: 0.2s; }
+  .card-wrapper:nth-child(3) { animation-delay: 0.3s; }
+  .card-wrapper:nth-child(4) { animation-delay: 0.4s; }
+  .card-wrapper:nth-child(5) { animation-delay: 0.5s; }
+  .card-wrapper:nth-child(6) { animation-delay: 0.6s; }
+  .card-wrapper:nth-child(7) { animation-delay: 0.7s; }
+
+  @keyframes cardReveal {
+    from { opacity: 0; transform: translateY(40px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  /* Quick action row below each card */
+  .card-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 12px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .card-wrapper:hover .card-actions { opacity: 1; }
+
+  .card-action-btn {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border: 1px solid rgba(201,169,110,0.3);
+    border-radius: 6px;
+    background: rgba(201,169,110,0.06);
+    color: var(--gold-light);
+    cursor: pointer;
+    transition: all 0.25s ease;
+  }
+
+  .card-action-btn:hover {
+    background: rgba(201,169,110,0.2);
+    border-color: var(--gold);
+  }
+
+  .card-action-btn:disabled {
+    opacity: 0.4;
+    cursor: wait;
+  }
+
+  /* ======== INDIVIDUAL CARD ======== */
+  .eid-card {
+    position: relative;
+    aspect-ratio: 3/4;
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease;
+  }
+
+  .eid-card:hover {
+    transform: translateY(-6px) scale(1.015);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  }
+
+  .eid-card.selected {
+    box-shadow: 0 0 0 3px var(--gold), 0 20px 50px rgba(201,169,110,0.2);
+  }
+
+  .card-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .card-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 32px 24px;
+    text-align: center;
+  }
+
+  .card-top {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-theme-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    opacity: 0.7;
+    font-weight: 600;
+  }
+
+  .card-arabic {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-size: 2rem;
+    line-height: 1.3;
+    direction: rtl;
+  }
+
+  .card-english-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+  }
+
+  .card-sunnah-ref {
+    font-family: 'Amiri', serif;
+    font-size: 0.72rem;
+    opacity: 0.5;
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  .card-decorative {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+  }
+
+  .card-message {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.98rem;
+    font-style: italic;
+    line-height: 1.7;
+    max-width: 270px;
+    margin: 0 auto;
+    font-weight: 300;
+  }
+
+  .card-dua {
+    font-family: 'Noto Naskh Arabic', 'Amiri', serif;
+    font-size: 0.85rem;
+    direction: rtl;
+    margin-bottom: 8px;
+    opacity: 0.7;
+    line-height: 1.6;
+  }
+
+  .card-year {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    margin-top: 10px;
+    opacity: 0.45;
+  }
+
+  /* Personalization From/To Section */
+  .card-personal {
+    margin-top: 12px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+
+  .card-personal-line {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+    margin-bottom: 6px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    justify-content: center;
+    flex-wrap: nowrap;
+  }
+
+  .card-personal-label {
+    opacity: 0.55;
+    white-space: nowrap;
+    font-style: italic;
+  }
+
+  .card-personal-input {
+    background: none;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    outline: none;
+    font-family: 'Amiri', serif;
+    font-size: 0.85rem;
+    color: inherit;
+    text-align: center;
+    width: 140px;
+    padding: 2px 4px 3px;
+    transition: border-color 0.3s ease;
+  }
+
+  .card-personal-input::placeholder {
+    opacity: 0.28;
+    font-style: italic;
+    font-size: 0.75rem;
+  }
+
+  .card-personal-input:focus {
+    border-bottom-color: var(--gold);
+  }
+
+  .card-personal-closing {
+    font-family: 'Amiri', serif;
+    font-size: 0.75rem;
+    opacity: 0.5;
+    margin-top: 6px;
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* Light card overrides */
+  .card-2 .card-personal-input { color: #3A6B48; border-bottom-color: rgba(58,107,72,0.3); }
+  .card-2 .card-personal-input:focus { border-bottom-color: #8B6914; }
+  .card-2 .card-personal-label, .card-2 .card-personal-closing { color: #5A7D63; }
+  .card-2 .card-personal { border-top-color: rgba(58,107,72,0.15); }
+
+  .card-5 .card-personal-input { color: #7A5C3E; border-bottom-color: rgba(139,69,19,0.25); }
+  .card-5 .card-personal-input:focus { border-bottom-color: #B46428; }
+  .card-5 .card-personal-label, .card-5 .card-personal-closing { color: #7A5C3E; }
+  .card-5 .card-personal { border-top-color: rgba(139,69,19,0.12); }
+
+  .card-border {
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  /* ======================== */
+  /* CARD THEME STYLES        */
+  /* ======================== */
+
+  /* Card 1: Crescent of Gratitude */
+  .card-1 .card-bg { background: linear-gradient(160deg, #0D1B2A 0%, #1B3A4B 40%, #274C5B 70%, #1A3A2A 100%); }
+  .card-1 .card-border { border-color: rgba(201,169,110,0.25); }
+  .card-1 .card-arabic { color: #E8D5A8; }
+  .card-1 .card-english-title { color: #C9D6DF; }
+  .card-1 .card-message { color: #B8C9D4; }
+  .card-1 .card-theme-label, .card-1 .card-sunnah-ref { color: var(--gold); }
+  .card-1 .card-dua { color: #C9D6DF; }
+
+  .card-1 .stars { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+  .star { position: absolute; width: 3px; height: 3px; background: var(--gold-light); border-radius: 50%; animation: twinkle 3s ease-in-out infinite; }
+  @keyframes twinkle { 0%,100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+  .crescent-container { position: relative; width: 120px; height: 120px; }
+  .crescent-container svg { width: 100%; height: 100%; animation: crescentGlow 4s ease-in-out infinite; }
+  @keyframes crescentGlow { 0%,100% { filter: drop-shadow(0 0 8px rgba(201,169,110,0.3)); } 50% { filter: drop-shadow(0 0 20px rgba(201,169,110,0.6)); } }
+
+  /* Card 2: Garden of Blessings */
+  .card-2 .card-bg { background: linear-gradient(170deg, #F7F0E3 0%, #EDE3D0 40%, #E8DBC7 70%, #F0E8D8 100%); }
+  .card-2 .card-border { border-color: rgba(86,125,96,0.3); }
+  .card-2 .card-arabic { color: #2D5F3A; }
+  .card-2 .card-english-title { color: #3A6B48; }
+  .card-2 .card-message { color: #5A7D63; }
+  .card-2 .card-theme-label { color: #8B6914; }
+  .card-2 .card-year { color: #8B6914; }
+  .card-2 .card-sunnah-ref { color: #8B6914; }
+  .card-2 .card-dua { color: #3A6B48; }
+
+  .botanical-container { position: relative; width: 140px; height: 140px; }
+  .botanical-container svg { width: 100%; height: 100%; }
+  .card-2 .petal { position: absolute; z-index: 1; opacity: 0; animation: floatPetal 8s ease-in-out infinite; }
+  @keyframes floatPetal { 0% { opacity:0; transform: translateY(-20px) rotate(0); } 20% { opacity:0.6; } 80% { opacity:0.4; } 100% { opacity:0; transform: translateY(100px) rotate(180deg); } }
+
+  /* Card 3: Lanterns of Unity */
+  .card-3 .card-bg { background: linear-gradient(175deg, #1A0A2E 0%, #2D1B4E 35%, #1F1040 65%, #0F0820 100%); }
+  .card-3 .card-border { border-color: rgba(255,183,77,0.2); }
+  .card-3 .card-arabic { color: #FFB74D; }
+  .card-3 .card-english-title { color: #E8C9A0; }
+  .card-3 .card-message { color: #C8A8D8; }
+  .card-3 .card-theme-label, .card-3 .card-sunnah-ref { color: #FFB74D; }
+  .card-3 .card-dua { color: #E8C9A0; }
+
+  .lantern-group { display: flex; gap: 18px; align-items: flex-end; }
+  .lantern-group svg { animation: lanternSway 5s ease-in-out infinite; transform-origin: top center; }
+  .lantern-group svg:nth-child(2) { animation-delay: -1.5s; }
+  .lantern-group svg:nth-child(3) { animation-delay: -3s; }
+  @keyframes lanternSway { 0%,100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+  /* Card 4: Doors of Mercy */
+  .card-4 .card-bg { background: linear-gradient(165deg, #1B3C59 0%, #0E2A40 40%, #163450 70%, #0A1F30 100%); }
+  .card-4 .card-border { border-color: rgba(201,169,110,0.3); }
+  .card-4 .card-arabic { color: #E8D5A8; }
+  .card-4 .card-english-title { color: #A8C8E0; }
+  .card-4 .card-message { color: #90B8D0; }
+  .card-4 .card-theme-label, .card-4 .card-sunnah-ref { color: var(--gold); }
+  .card-4 .card-dua { color: #A8C8E0; }
+
+  .arch-container { position: relative; width: 110px; height: 150px; }
+  .arch-container svg { width: 100%; height: 100%; }
+
+  /* Card 5: Harvest of Generosity */
+  .card-5 .card-bg { background: linear-gradient(170deg, #FFF8EE 0%, #FEF0DB 30%, #FDEACC 60%, #FFF5E6 100%); }
+  .card-5 .card-border { border-color: rgba(180,100,40,0.2); }
+  .card-5 .card-arabic { color: #8B4513; }
+  .card-5 .card-english-title { color: #A0522D; }
+  .card-5 .card-message { color: #7A5C3E; }
+  .card-5 .card-theme-label, .card-5 .card-sunnah-ref { color: #B46428; }
+  .card-5 .card-year { color: #B46428; }
+  .card-5 .card-dua { color: #8B4513; }
+
+  .dates-container { position: relative; width: 130px; height: 90px; }
+  .dates-container svg { width: 100%; height: 100%; }
+
+  /* Card 6: Masjid at Dawn — Salah & Congregation */
+  .card-6 .card-bg { background: linear-gradient(175deg, #1A1230 0%, #2A1845 20%, #4A2060 50%, #D4688E 78%, #F2A560 92%, #F7D488 100%); }
+  .card-6 .card-border { border-color: rgba(244,212,136,0.25); }
+  .card-6 .card-arabic { color: #F7D488; }
+  .card-6 .card-english-title { color: #F2C8A0; }
+  .card-6 .card-message { color: #E0B8C8; }
+  .card-6 .card-theme-label, .card-6 .card-sunnah-ref { color: #F7D488; }
+  .card-6 .card-dua { color: #F2C8A0; }
+
+  .masjid-container { position: relative; width: 180px; height: 120px; }
+  .masjid-container svg { width: 100%; height: 100%; }
+
+  /* Card 7: The Quran & Dhikr */
+  .card-7 .card-bg { background: linear-gradient(170deg, #0B1A12 0%, #12291A 30%, #1A3825 60%, #0F2218 100%); }
+  .card-7 .card-border { border-color: rgba(201,169,110,0.3); }
+  .card-7 .card-arabic { color: #E8D5A8; }
+  .card-7 .card-english-title { color: #A8C8A0; }
+  .card-7 .card-message { color: #8DB888; }
+  .card-7 .card-theme-label, .card-7 .card-sunnah-ref { color: var(--gold); }
+  .card-7 .card-dua { color: #C9D5A8; }
+
+  .quran-container { position: relative; width: 130px; height: 110px; }
+  .quran-container svg { width: 100%; height: 100%; }
+  .quran-container svg { animation: quranGlow 5s ease-in-out infinite; }
+  @keyframes quranGlow { 0%,100% { filter: drop-shadow(0 0 6px rgba(201,169,110,0.15)); } 50% { filter: drop-shadow(0 0 16px rgba(201,169,110,0.4)); } }
+
+  /* ======== SPECS SECTION ======== */
+  .specs-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  .specs-header {
+    text-align: center;
+    margin-bottom: 40px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .specs-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    letter-spacing: 0.06em;
+  }
+
+  .specs-grid { display: grid; grid-template-columns: 1fr; gap: 28px; }
+
+  .spec-card {
+    background: rgba(255,255,255,0.02);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 14px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 24px;
+    animation: cardReveal 0.6s ease-out both;
+  }
+
+  .spec-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    opacity: 0.3;
+    line-height: 1;
+    min-width: 45px;
+  }
+
+  .spec-details h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    color: var(--gold-light);
+    margin-bottom: 14px;
+  }
+
+  .spec-row {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 12px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+
+  .spec-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+    padding-top: 3px;
+  }
+
+  .spec-value {
+    font-size: 0.92rem;
+    color: #B0A898;
+    line-height: 1.6;
+  }
+
+  .color-palette { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+
+  .palette-chip {
+    width: 20px;
+    height: 20px;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,0.12);
+    display: inline-block;
+  }
+
+  .palette-name {
+    font-size: 0.8rem;
+    color: #888;
+    margin-left: 2px;
+    margin-right: 8px;
+  }
+
+  /* Footer */
+  .collection-footer {
+    text-align: center;
+    padding: 40px 20px 60px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .collection-footer p {
+    font-size: 0.85rem;
+    color: #666;
+    letter-spacing: 0.1em;
+  }
+
+  .collection-footer .brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--gold);
+    margin-top: 8px;
+    letter-spacing: 0.15em;
+  }
+
+  .collection-footer .aqeedah-note {
+    font-family: 'Amiri', serif;
+    font-size: 0.85rem;
+    color: #777;
+    margin-top: 16px;
+    font-style: italic;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.7;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .cards-container { grid-template-columns: 1fr; max-width: 400px; }
+    .spec-card { grid-template-columns: 1fr; }
+    .spec-number { font-size: 2rem; }
+    .spec-row { grid-template-columns: 1fr; gap: 4px; }
+    .card-actions { opacity: 1; }
+    .save-toolbar { flex-wrap: wrap; gap: 8px; padding: 10px 12px; }
+    .close-toolbar-btn { position: static; transform: none; }
+  }
+
+  /* Progress overlay for saving */
+  .save-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(10,10,15,0.85);
+    z-index: 3000;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .save-overlay.active { display: flex; }
+  .save-overlay .spinner {
+    width: 40px; height: 40px;
+    border: 2px solid rgba(201,169,110,0.2);
+    border-top-color: var(--gold);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .save-overlay p {
+    font-family: 'Cormorant Garamond', serif;
+    color: var(--gold-light);
+    font-size: 1.1rem;
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Save Overlay -->
+<div class="save-overlay" id="saveOverlay">
+  <div class="spinner"></div>
+  <p id="saveOverlayText">Preparing your card...</p>
+</div>
+
+<!-- ======== HEADER ======== -->
+<header class="collection-header">
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <div class="arabic-title">عيد مبارك</div>
+  <h1>Eid Mubarak Collection</h1>
+  <div class="subtitle">Seven Greeting Cards &bull; 2026 / 1447 AH</div>
+</header>
+
+<div class="sunnah-note">
+  <span class="arabic-hadith">«تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ»</span>
+  "May Allah accept from us and from you." — The greeting of the Salaf on the day of Eid.
+  <br>Upon the way of the Messenger ﷺ and his noble Companions.
+</div>
+
+<!-- Quick-fill names across all cards -->
+<div style="max-width:600px;margin:20px auto 0;padding:0 20px;">
+  <div style="background:rgba(201,169,110,0.06);border:1px solid rgba(201,169,110,0.15);border-radius:10px;padding:18px 24px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center;">
+    <span style="font-family:'Cormorant Garamond',serif;font-size:0.82rem;color:var(--gold-light);letter-spacing:0.08em;opacity:0.7;">Quick fill all cards:</span>
+    <input type="text" id="globalFrom" placeholder="Your name" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,169,110,0.25);border-radius:6px;padding:7px 14px;font-family:'Amiri',serif;font-size:0.9rem;color:var(--gold-light);outline:none;width:150px;text-align:center;" aria-label="Fill all From fields">
+    <input type="text" id="globalTo" placeholder="Recipient name" style="background:rgba(255,255,255,0.04);border:1px solid rgba(201,169,110,0.25);border-radius:6px;padding:7px 14px;font-family:'Amiri',serif;font-size:0.9rem;color:var(--gold-light);outline:none;width:150px;text-align:center;" aria-label="Fill all To fields">
+    <button onclick="fillAllNames()" style="font-family:'Cormorant Garamond',serif;font-size:0.78rem;letter-spacing:0.12em;text-transform:uppercase;padding:8px 18px;border:1px solid var(--gold);border-radius:6px;background:rgba(201,169,110,0.12);color:var(--gold-light);cursor:pointer;transition:all 0.25s ease;" onmouseover="this.style.background='rgba(201,169,110,0.3)'" onmouseout="this.style.background='rgba(201,169,110,0.12)'">Apply to All</button>
+  </div>
+  <p style="text-align:center;font-family:'Cormorant Garamond',serif;font-size:0.75rem;color:#666;margin-top:8px;letter-spacing:0.08em;">Use <kbd style="background:rgba(255,255,255,0.08);padding:2px 6px;border-radius:3px;font-size:0.7rem;border:1px solid rgba(255,255,255,0.12);">Tab</kbd> to move between fields &bull; Type names, then save cards as PNG, JPG, or PDF</p>
+</div>
+
+<!-- ======== CARDS ======== -->
+<section class="cards-container" id="cardsContainer">
+
+  <!-- CARD 1: Crescent of Gratitude -->
+  <div class="card-wrapper">
+    <div class="eid-card card-1" id="card-1" data-name="Crescent of Gratitude">
+      <div class="card-bg">
+        <div class="stars">
+          <div class="star" style="top:12%;left:15%;animation-delay:-0.5s;"></div>
+          <div class="star" style="top:8%;left:70%;animation-delay:-1.2s;width:2px;height:2px;"></div>
+          <div class="star" style="top:25%;left:82%;animation-delay:-2s;"></div>
+          <div class="star" style="top:40%;left:10%;animation-delay:-0.8s;width:2px;height:2px;"></div>
+          <div class="star" style="top:55%;left:88%;animation-delay:-1.5s;"></div>
+          <div class="star" style="top:70%;left:20%;animation-delay:-2.5s;width:4px;height:4px;"></div>
+          <div class="star" style="top:18%;left:45%;animation-delay:-3s;width:2px;height:2px;"></div>
+          <div class="star" style="top:65%;left:75%;animation-delay:-1s;"></div>
+          <div class="star" style="top:80%;left:50%;animation-delay:-2.2s;width:2px;height:2px;"></div>
+        </div>
+      </div>
+      <div class="card-border"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <span class="card-theme-label">Crescent of Gratitude</span>
+          <div class="card-arabic">هلال الشكر</div>
+          <div class="card-english-title">Eid Mubarak</div>
+          <div class="card-sunnah-ref">Upon the Sunnah of the Prophet ﷺ</div>
+        </div>
+        <div class="card-decorative">
+          <div class="crescent-container">
+            <svg viewBox="0 0 140 140" fill="none">
+              <defs><linearGradient id="cg" x1="30" y1="20" x2="110" y2="120"><stop offset="0%" stop-color="#E8D5A8"/><stop offset="100%" stop-color="#C9A96E"/></linearGradient></defs>
+              <path d="M70 15 C95 15,115 40,115 70 C115 100,95 125,70 125 C85 115,95 95,95 70 C95 45,85 25,70 15Z" fill="url(#cg)" opacity="0.9"/>
+              <circle cx="55" cy="30" r="2" fill="#E8D5A8" opacity="0.8"/>
+              <circle cx="40" cy="55" r="1.5" fill="#E8D5A8" opacity="0.6"/>
+              <circle cx="45" cy="80" r="2.5" fill="#E8D5A8" opacity="0.7"/>
+              <circle cx="55" cy="105" r="1.8" fill="#E8D5A8" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="card-dua">اللَّهُمَّ اجْعَلْنَا مِنَ الشَّاكِرِينَ</div>
+          <p class="card-message">"As the crescent rises, may Allah — the Most Merciful — fill your heart with shukr, your home with sakīnah, and your life with abundant barakah this blessed Eid."</p>
+          <div class="card-year">2026 &bull; 1447 AH</div>
+          <div class="card-personal">
+            <div class="card-personal-line">
+              <span class="card-personal-label">Eid Mubarak from</span>
+              <input type="text" class="card-personal-input from-input" placeholder="your name" tabindex="0" aria-label="From name">
+            </div>
+            <div class="card-personal-line">
+              <span class="card-personal-label">to</span>
+              <input type="text" class="card-personal-input to-input" placeholder="recipient name" tabindex="0" aria-label="To name">
+            </div>
+            <div class="card-personal-closing">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br>May Allah accept this fast from you and us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn" onclick="saveCard('card-1','png')">Save PNG</button>
+      <button class="card-action-btn" onclick="saveCard('card-1','jpg')">Save JPG</button>
+      <button class="card-action-btn" onclick="saveCard('card-1','pdf')">Save PDF</button>
+    </div>
+  </div>
+
+  <!-- CARD 2: Garden of Blessings -->
+  <div class="card-wrapper">
+    <div class="eid-card card-2" id="card-2" data-name="Garden of Blessings">
+      <div class="card-bg">
+        <svg class="petal" style="top:10%;left:15%;animation-delay:-1s;" width="16" height="16" viewBox="0 0 16 16"><ellipse cx="8" cy="8" rx="4" ry="7" fill="#3A6B48" opacity="0.3" transform="rotate(30 8 8)"/></svg>
+        <svg class="petal" style="top:20%;left:75%;animation-delay:-3s;" width="14" height="14" viewBox="0 0 14 14"><ellipse cx="7" cy="7" rx="3" ry="6" fill="#567D60" opacity="0.25" transform="rotate(-20 7 7)"/></svg>
+      </div>
+      <div class="card-border"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <span class="card-theme-label">Garden of Blessings</span>
+          <div class="card-arabic">حديقة البركات</div>
+          <div class="card-english-title">Eid Mubarak</div>
+          <div class="card-sunnah-ref">As the Prophet ﷺ loved greenery and beauty</div>
+        </div>
+        <div class="card-decorative">
+          <div class="botanical-container">
+            <svg viewBox="0 0 160 160" fill="none">
+              <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3A6B48"/><stop offset="100%" stop-color="#567D60"/></linearGradient></defs>
+              <path d="M80 140 Q80 100,75 70 Q72 50,80 20" stroke="#3A6B48" stroke-width="1.5" fill="none" opacity="0.6"/>
+              <path d="M80 90 Q60 75,45 80 Q60 68,80 80" fill="url(#lg)" opacity="0.5"/>
+              <path d="M80 75 Q100 60,115 65 Q100 53,80 65" fill="url(#lg)" opacity="0.4"/>
+              <path d="M78 55 Q55 40,42 45 Q58 33,78 45" fill="url(#lg)" opacity="0.35"/>
+              <path d="M80 40 Q95 28,108 32 Q95 22,80 30" fill="url(#lg)" opacity="0.3"/>
+              <circle cx="80" cy="20" r="8" fill="none" stroke="#8B6914" stroke-width="0.8" opacity="0.5"/>
+              <circle cx="80" cy="20" r="3" fill="#C9A96E" opacity="0.6"/>
+              <circle cx="42" cy="78" r="5" fill="none" stroke="#8B6914" stroke-width="0.6" opacity="0.4"/>
+              <circle cx="42" cy="78" r="2" fill="#C9A96E" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="card-dua">رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً</div>
+          <p class="card-message">"May your Eid bloom with the beauty of Imān, the fragrance of good deeds, and the enduring growth of love among those who hold fast to the Rope of Allah."</p>
+          <div class="card-year">2026 &bull; 1447 AH</div>
+          <div class="card-personal">
+            <div class="card-personal-line">
+              <span class="card-personal-label">Eid Mubarak from</span>
+              <input type="text" class="card-personal-input from-input" placeholder="your name" tabindex="0" aria-label="From name">
+            </div>
+            <div class="card-personal-line">
+              <span class="card-personal-label">to</span>
+              <input type="text" class="card-personal-input to-input" placeholder="recipient name" tabindex="0" aria-label="To name">
+            </div>
+            <div class="card-personal-closing">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br>May Allah accept this fast from you and us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn" onclick="saveCard('card-2','png')">Save PNG</button>
+      <button class="card-action-btn" onclick="saveCard('card-2','jpg')">Save JPG</button>
+      <button class="card-action-btn" onclick="saveCard('card-2','pdf')">Save PDF</button>
+    </div>
+  </div>
+
+  <!-- CARD 3: Lanterns of Unity -->
+  <div class="card-wrapper">
+    <div class="eid-card card-3" id="card-3" data-name="Lanterns of Unity">
+      <div class="card-bg"></div>
+      <div class="card-border"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <span class="card-theme-label">Lanterns of Unity</span>
+          <div class="card-arabic">فوانيس الوحدة</div>
+          <div class="card-english-title">Eid Mubarak</div>
+          <div class="card-sunnah-ref">United upon Kitāb and Sunnah</div>
+        </div>
+        <div class="card-decorative">
+          <div class="lantern-group">
+            <svg width="42" height="75" viewBox="0 0 45 80" fill="none">
+              <line x1="22" y1="0" x2="22" y2="15" stroke="#FFB74D" stroke-width="0.8" opacity="0.4"/>
+              <path d="M12 15 Q12 10,22 10 Q32 10,32 15" stroke="#FFB74D" stroke-width="0.8" fill="none" opacity="0.5"/>
+              <path d="M12 15 Q8 35,10 55 Q12 65,22 68 Q32 65,34 55 Q36 35,32 15" fill="none" stroke="#FFB74D" stroke-width="1" opacity="0.6"/>
+              <path d="M15 20 Q12 35,14 50 Q16 60,22 63 Q28 60,30 50 Q32 35,29 20" fill="#FFB74D" opacity="0.08"/>
+              <circle cx="22" cy="38" r="4" fill="#FFB74D" opacity="0.3"/><circle cx="22" cy="38" r="2" fill="#FFB74D" opacity="0.6"/>
+            </svg>
+            <svg width="48" height="85" viewBox="0 0 50 90" fill="none">
+              <line x1="25" y1="0" x2="25" y2="12" stroke="#E8C9A0" stroke-width="0.8" opacity="0.4"/>
+              <path d="M13 12 Q13 7,25 7 Q37 7,37 12" stroke="#E8C9A0" stroke-width="0.8" fill="none" opacity="0.5"/>
+              <path d="M13 12 Q7 38,10 62 Q13 75,25 78 Q37 75,40 62 Q43 38,37 12" fill="none" stroke="#E8C9A0" stroke-width="1" opacity="0.6"/>
+              <path d="M17 18 Q12 38,14 58 Q17 70,25 73 Q33 70,36 58 Q38 38,33 18" fill="#FFB74D" opacity="0.06"/>
+              <circle cx="25" cy="42" r="5" fill="#FFB74D" opacity="0.25"/><circle cx="25" cy="42" r="2.5" fill="#FFB74D" opacity="0.5"/>
+              <line x1="25" y1="20" x2="25" y2="65" stroke="#FFB74D" stroke-width="0.3" opacity="0.2"/>
+            </svg>
+            <svg width="38" height="68" viewBox="0 0 40 72" fill="none">
+              <line x1="20" y1="0" x2="20" y2="14" stroke="#C8A8D8" stroke-width="0.8" opacity="0.4"/>
+              <path d="M10 14 Q10 9,20 9 Q30 9,30 14" stroke="#C8A8D8" stroke-width="0.8" fill="none" opacity="0.5"/>
+              <path d="M10 14 Q6 30,8 48 Q10 58,20 60 Q30 58,32 48 Q34 30,30 14" fill="none" stroke="#C8A8D8" stroke-width="1" opacity="0.5"/>
+              <circle cx="20" cy="35" r="3.5" fill="#C8A8D8" opacity="0.25"/><circle cx="20" cy="35" r="1.8" fill="#C8A8D8" opacity="0.5"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="card-dua">وَاعْتَصِمُوا بِحَبْلِ اللَّهِ جَمِيعًا وَلَا تَفَرَّقُوا</div>
+          <p class="card-message">"Like lanterns illuminating the night, may the Nūr of Eid guide the Ummah toward unity upon the Sunnah, mutual compassion, and joyful celebration."</p>
+          <div class="card-year">2026 &bull; 1447 AH</div>
+          <div class="card-personal">
+            <div class="card-personal-line">
+              <span class="card-personal-label">Eid Mubarak from</span>
+              <input type="text" class="card-personal-input from-input" placeholder="your name" tabindex="0" aria-label="From name">
+            </div>
+            <div class="card-personal-line">
+              <span class="card-personal-label">to</span>
+              <input type="text" class="card-personal-input to-input" placeholder="recipient name" tabindex="0" aria-label="To name">
+            </div>
+            <div class="card-personal-closing">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br>May Allah accept this fast from you and us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn" onclick="saveCard('card-3','png')">Save PNG</button>
+      <button class="card-action-btn" onclick="saveCard('card-3','jpg')">Save JPG</button>
+      <button class="card-action-btn" onclick="saveCard('card-3','pdf')">Save PDF</button>
+    </div>
+  </div>
+
+  <!-- CARD 4: Doors of Mercy -->
+  <div class="card-wrapper">
+    <div class="eid-card card-4" id="card-4" data-name="Doors of Mercy">
+      <div class="card-bg"></div>
+      <div class="card-border"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <span class="card-theme-label">Doors of Mercy</span>
+          <div class="card-arabic">أبواب الرحمة</div>
+          <div class="card-english-title">Eid Mubarak</div>
+          <div class="card-sunnah-ref">For those who fast, a gate called Ar-Rayyān</div>
+        </div>
+        <div class="card-decorative">
+          <div class="arch-container">
+            <svg viewBox="0 0 130 170" fill="none">
+              <defs><linearGradient id="ag" x1="65" y1="0" x2="65" y2="170"><stop offset="0%" stop-color="#E8D5A8" stop-opacity="0.6"/><stop offset="100%" stop-color="#C9A96E" stop-opacity="0.2"/></linearGradient></defs>
+              <path d="M15 170 L15 65 Q15 10,65 10 Q115 10,115 65 L115 170" stroke="url(#ag)" stroke-width="1.5" fill="none"/>
+              <path d="M30 170 L30 70 Q30 25,65 25 Q100 25,100 70 L100 170" stroke="#C9A96E" stroke-width="0.8" fill="none" opacity="0.3"/>
+              <circle cx="65" cy="18" r="4" fill="none" stroke="#E8D5A8" stroke-width="0.8" opacity="0.5"/>
+              <circle cx="65" cy="18" r="1.5" fill="#E8D5A8" opacity="0.6"/>
+              <line x1="65" y1="45" x2="65" y2="170" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+              <circle cx="55" cy="100" r="4" fill="none" stroke="#E8D5A8" stroke-width="0.6" opacity="0.4"/>
+              <circle cx="75" cy="100" r="4" fill="none" stroke="#E8D5A8" stroke-width="0.6" opacity="0.4"/>
+              <path d="M40 55 L65 40 L90 55" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.25"/>
+              <path d="M50 170 L65 120 L80 170" fill="#E8D5A8" opacity="0.04"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="card-dua">اللَّهُمَّ افْتَحْ لَنَا أَبْوَابَ رَحْمَتِكَ</div>
+          <p class="card-message">"On this blessed Eid, may every door open to mercy, every du'ā be answered by Ar-Rahmān, and every heart find the tranquility of Tawḥīd."</p>
+          <div class="card-year">2026 &bull; 1447 AH</div>
+          <div class="card-personal">
+            <div class="card-personal-line">
+              <span class="card-personal-label">Eid Mubarak from</span>
+              <input type="text" class="card-personal-input from-input" placeholder="your name" tabindex="0" aria-label="From name">
+            </div>
+            <div class="card-personal-line">
+              <span class="card-personal-label">to</span>
+              <input type="text" class="card-personal-input to-input" placeholder="recipient name" tabindex="0" aria-label="To name">
+            </div>
+            <div class="card-personal-closing">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br>May Allah accept this fast from you and us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn" onclick="saveCard('card-4','png')">Save PNG</button>
+      <button class="card-action-btn" onclick="saveCard('card-4','jpg')">Save JPG</button>
+      <button class="card-action-btn" onclick="saveCard('card-4','pdf')">Save PDF</button>
+    </div>
+  </div>
+
+  <!-- CARD 5: Harvest of Generosity -->
+  <div class="card-wrapper">
+    <div class="eid-card card-5" id="card-5" data-name="Harvest of Generosity">
+      <div class="card-bg"></div>
+      <div class="card-border"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <span class="card-theme-label">Harvest of Generosity</span>
+          <div class="card-arabic">حصاد الكرم</div>
+          <div class="card-english-title">Eid Mubarak</div>
+          <div class="card-sunnah-ref">The Prophet ﷺ was most generous in Ramadan</div>
+        </div>
+        <div class="card-decorative">
+          <div class="dates-container">
+            <svg viewBox="0 0 140 100" fill="none">
+              <path d="M25 50 Q25 85,70 85 Q115 85,115 50" stroke="#B46428" stroke-width="1.2" fill="none" opacity="0.5"/>
+              <ellipse cx="70" cy="50" rx="47" ry="8" fill="none" stroke="#B46428" stroke-width="0.8" opacity="0.3"/>
+              <ellipse cx="55" cy="45" rx="8" ry="5" fill="#7A4A1E" opacity="0.5" transform="rotate(-10 55 45)"/>
+              <ellipse cx="72" cy="43" rx="7" ry="5" fill="#8B5E2B" opacity="0.45" transform="rotate(5 72 43)"/>
+              <ellipse cx="88" cy="46" rx="8" ry="5" fill="#6B3A10" opacity="0.5" transform="rotate(-5 88 46)"/>
+              <ellipse cx="63" cy="38" rx="7" ry="4.5" fill="#8B5E2B" opacity="0.4" transform="rotate(8 63 38)"/>
+              <ellipse cx="80" cy="37" rx="7" ry="5" fill="#7A4A1E" opacity="0.35" transform="rotate(-8 80 37)"/>
+              <path d="M20 30 Q35 25,45 35" stroke="#567D60" stroke-width="0.8" fill="none" opacity="0.3"/>
+              <path d="M115 28 Q105 22,95 32" stroke="#567D60" stroke-width="0.8" fill="none" opacity="0.3"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="card-dua">مَنْ تَصَدَّقَ بِعَدْلِ تَمْرَةٍ</div>
+          <p class="card-message">"May the sweetness of dates remind us of the Sunnah of giving. Wishing you an Eid rich in sadaqah, joy, and shared abundance — following the way of the best of generations."</p>
+          <div class="card-year">2026 &bull; 1447 AH</div>
+          <div class="card-personal">
+            <div class="card-personal-line">
+              <span class="card-personal-label">Eid Mubarak from</span>
+              <input type="text" class="card-personal-input from-input" placeholder="your name" tabindex="0" aria-label="From name">
+            </div>
+            <div class="card-personal-line">
+              <span class="card-personal-label">to</span>
+              <input type="text" class="card-personal-input to-input" placeholder="recipient name" tabindex="0" aria-label="To name">
+            </div>
+            <div class="card-personal-closing">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br>May Allah accept this fast from you and us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn" onclick="saveCard('card-5','png')">Save PNG</button>
+      <button class="card-action-btn" onclick="saveCard('card-5','jpg')">Save JPG</button>
+      <button class="card-action-btn" onclick="saveCard('card-5','pdf')">Save PDF</button>
+    </div>
+  </div>
+
+  <!-- CARD 6: Masjid at Dawn (NEW) -->
+  <div class="card-wrapper">
+    <div class="eid-card card-6" id="card-6" data-name="Masjid at Dawn">
+      <div class="card-bg"></div>
+      <div class="card-border"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <span class="card-theme-label">Masjid at Dawn</span>
+          <div class="card-arabic">مسجد الفجر</div>
+          <div class="card-english-title">Eid Mubarak</div>
+          <div class="card-sunnah-ref">Salāt al-Eid — a confirmed Sunnah</div>
+        </div>
+        <div class="card-decorative">
+          <div class="masjid-container">
+            <svg viewBox="0 0 200 130" fill="none">
+              <!-- Main dome -->
+              <path d="M60 75 Q60 35,100 30 Q140 35,140 75" stroke="#F7D488" stroke-width="1" fill="none" opacity="0.5"/>
+              <path d="M65 75 Q65 40,100 35 Q135 40,135 75" fill="#F7D488" opacity="0.04"/>
+              <!-- Crescent on dome -->
+              <path d="M100 22 C104 22,107 25,107 29 C107 33,104 36,100 36 C103 34,105 31,105 29 C105 27,103 24,100 22Z" fill="#F7D488" opacity="0.7"/>
+              <!-- Left minaret -->
+              <rect x="32" y="40" width="10" height="55" fill="none" stroke="#F7D488" stroke-width="0.7" opacity="0.4"/>
+              <path d="M32 40 Q37 30,42 40" stroke="#F7D488" stroke-width="0.7" fill="none" opacity="0.5"/>
+              <circle cx="37" cy="32" r="1.5" fill="#F7D488" opacity="0.5"/>
+              <!-- Right minaret -->
+              <rect x="158" y="40" width="10" height="55" fill="none" stroke="#F7D488" stroke-width="0.7" opacity="0.4"/>
+              <path d="M158 40 Q163 30,168 40" stroke="#F7D488" stroke-width="0.7" fill="none" opacity="0.5"/>
+              <circle cx="163" cy="32" r="1.5" fill="#F7D488" opacity="0.5"/>
+              <!-- Base -->
+              <line x1="25" y1="95" x2="175" y2="95" stroke="#F7D488" stroke-width="0.8" opacity="0.3"/>
+              <!-- Windows -->
+              <path d="M80 75 Q80 65,87 62 Q94 65,94 75" stroke="#F7D488" stroke-width="0.5" fill="none" opacity="0.35"/>
+              <path d="M106 75 Q106 65,113 62 Q120 65,120 75" stroke="#F7D488" stroke-width="0.5" fill="none" opacity="0.35"/>
+              <!-- Door arch -->
+              <path d="M90 95 L90 78 Q100 70,110 78 L110 95" stroke="#F7D488" stroke-width="0.6" fill="none" opacity="0.4"/>
+              <!-- Dawn light rays -->
+              <line x1="100" y1="105" x2="60" y2="125" stroke="#F7D488" stroke-width="0.3" opacity="0.15"/>
+              <line x1="100" y1="105" x2="100" y2="128" stroke="#F7D488" stroke-width="0.3" opacity="0.15"/>
+              <line x1="100" y1="105" x2="140" y2="125" stroke="#F7D488" stroke-width="0.3" opacity="0.15"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="card-dua">صَلُّوا كَمَا رَأَيْتُمُونِي أُصَلِّي</div>
+          <p class="card-message">"As the faithful gather at Fajr for Eid prayer, may Allah accept our Salāh, our Siyām, and our standing in the night. Taqabbal Allahu minnā wa minkum."</p>
+          <div class="card-year">2026 &bull; 1447 AH</div>
+          <div class="card-personal">
+            <div class="card-personal-line">
+              <span class="card-personal-label">Eid Mubarak from</span>
+              <input type="text" class="card-personal-input from-input" placeholder="your name" tabindex="0" aria-label="From name">
+            </div>
+            <div class="card-personal-line">
+              <span class="card-personal-label">to</span>
+              <input type="text" class="card-personal-input to-input" placeholder="recipient name" tabindex="0" aria-label="To name">
+            </div>
+            <div class="card-personal-closing">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br>May Allah accept this fast from you and us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn" onclick="saveCard('card-6','png')">Save PNG</button>
+      <button class="card-action-btn" onclick="saveCard('card-6','jpg')">Save JPG</button>
+      <button class="card-action-btn" onclick="saveCard('card-6','pdf')">Save PDF</button>
+    </div>
+  </div>
+
+  <!-- CARD 7: The Quran & Dhikr (NEW) -->
+  <div class="card-wrapper">
+    <div class="eid-card card-7" id="card-7" data-name="Quran and Dhikr">
+      <div class="card-bg"></div>
+      <div class="card-border"></div>
+      <div class="card-content">
+        <div class="card-top">
+          <span class="card-theme-label">The Quran &amp; Dhikr</span>
+          <div class="card-arabic">القرآن والذكر</div>
+          <div class="card-english-title">Eid Mubarak</div>
+          <div class="card-sunnah-ref">The month in which the Quran was revealed</div>
+        </div>
+        <div class="card-decorative">
+          <div class="quran-container">
+            <svg viewBox="0 0 140 120" fill="none">
+              <!-- Open book shape -->
+              <path d="M70 30 Q40 28,20 35 L20 95 Q40 88,70 90" stroke="#E8D5A8" stroke-width="1" fill="none" opacity="0.5"/>
+              <path d="M70 30 Q100 28,120 35 L120 95 Q100 88,70 90" stroke="#E8D5A8" stroke-width="1" fill="none" opacity="0.5"/>
+              <!-- Spine -->
+              <line x1="70" y1="28" x2="70" y2="92" stroke="#C9A96E" stroke-width="0.8" opacity="0.4"/>
+              <!-- Page fill -->
+              <path d="M70 32 Q42 30,22 36 L22 93 Q42 87,70 89Z" fill="#E8D5A8" opacity="0.04"/>
+              <path d="M70 32 Q98 30,118 36 L118 93 Q98 87,70 89Z" fill="#E8D5A8" opacity="0.04"/>
+              <!-- Text lines left page -->
+              <line x1="30" y1="45" x2="62" y2="44" stroke="#C9A96E" stroke-width="0.4" opacity="0.25"/>
+              <line x1="28" y1="52" x2="63" y2="51" stroke="#C9A96E" stroke-width="0.4" opacity="0.2"/>
+              <line x1="30" y1="59" x2="64" y2="58" stroke="#C9A96E" stroke-width="0.4" opacity="0.25"/>
+              <line x1="27" y1="66" x2="62" y2="65" stroke="#C9A96E" stroke-width="0.4" opacity="0.2"/>
+              <line x1="30" y1="73" x2="63" y2="72" stroke="#C9A96E" stroke-width="0.4" opacity="0.25"/>
+              <line x1="28" y1="80" x2="60" y2="79" stroke="#C9A96E" stroke-width="0.4" opacity="0.2"/>
+              <!-- Text lines right page -->
+              <line x1="78" y1="44" x2="112" y2="45" stroke="#C9A96E" stroke-width="0.4" opacity="0.25"/>
+              <line x1="77" y1="51" x2="114" y2="52" stroke="#C9A96E" stroke-width="0.4" opacity="0.2"/>
+              <line x1="78" y1="58" x2="113" y2="59" stroke="#C9A96E" stroke-width="0.4" opacity="0.25"/>
+              <line x1="77" y1="65" x2="112" y2="66" stroke="#C9A96E" stroke-width="0.4" opacity="0.2"/>
+              <line x1="78" y1="72" x2="114" y2="73" stroke="#C9A96E" stroke-width="0.4" opacity="0.25"/>
+              <line x1="77" y1="79" x2="110" y2="80" stroke="#C9A96E" stroke-width="0.4" opacity="0.2"/>
+              <!-- Glow circle -->
+              <circle cx="70" cy="60" r="30" fill="#E8D5A8" opacity="0.03"/>
+              <!-- Tasbih beads hint -->
+              <circle cx="25" cy="105" r="2.5" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.3"/>
+              <circle cx="32" cy="108" r="2.5" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.25"/>
+              <circle cx="39" cy="110" r="2.5" fill="none" stroke="#C9A96E" stroke-width="0.5" opacity="0.2"/>
+              <path d="M22 103 Q18 100,22 97" stroke="#C9A96E" stroke-width="0.4" fill="none" opacity="0.25"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="card-dua">شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ</div>
+          <p class="card-message">"On this day of Eid, may the Quran remain the light of your heart, the spring of your soul, and the guide upon the Sirāt al-Mustaqīm — as understood by the Sahābah and the righteous predecessors."</p>
+          <div class="card-year">2026 &bull; 1447 AH</div>
+          <div class="card-personal">
+            <div class="card-personal-line">
+              <span class="card-personal-label">Eid Mubarak from</span>
+              <input type="text" class="card-personal-input from-input" placeholder="your name" tabindex="0" aria-label="From name">
+            </div>
+            <div class="card-personal-line">
+              <span class="card-personal-label">to</span>
+              <input type="text" class="card-personal-input to-input" placeholder="recipient name" tabindex="0" aria-label="To name">
+            </div>
+            <div class="card-personal-closing">تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ<br>May Allah accept this fast from you and us.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-actions">
+      <button class="card-action-btn" onclick="saveCard('card-7','png')">Save PNG</button>
+      <button class="card-action-btn" onclick="saveCard('card-7','jpg')">Save JPG</button>
+      <button class="card-action-btn" onclick="saveCard('card-7','pdf')">Save PDF</button>
+    </div>
+  </div>
+
+</section>
+
+<!-- ======== SPECS ======== -->
+<section class="specs-container">
+  <div class="specs-header">
+    <h2>Card Design Specifications</h2>
+  </div>
+  <div class="specs-grid">
+
+    <div class="spec-card">
+      <div class="spec-number">01</div>
+      <div class="spec-details">
+        <h3>Crescent of Gratitude — هلال الشكر</h3>
+        <div class="spec-row"><span class="spec-label">Message</span><span class="spec-value">A du'ā for shukr (gratitude), sakīnah (tranquility), and barakah — rooted in the Prophetic greeting of Eid</span></div>
+        <div class="spec-row"><span class="spec-label">Color Scheme</span><span class="spec-value"><div class="color-palette"><span class="palette-chip" style="background:#0D1B2A;"></span><span class="palette-name">Deep Navy</span><span class="palette-chip" style="background:#274C5B;"></span><span class="palette-name">Teal Night</span><span class="palette-chip" style="background:#E8D5A8;"></span><span class="palette-name">Warm Gold</span><span class="palette-chip" style="background:#C9D6DF;"></span><span class="palette-name">Moonlight</span></div></span></div>
+        <div class="spec-row"><span class="spec-label">Decorative</span><span class="spec-value">Golden crescent moon, twinkling stars, celestial gradient — symbolizing the sighting of the Eid hilāl</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-number">02</div>
+      <div class="spec-details">
+        <h3>Garden of Blessings — حديقة البركات</h3>
+        <div class="spec-row"><span class="spec-label">Message</span><span class="spec-value">Du'ā Rabbanā for hasanah in both worlds — a reminder to hold fast to the Rope of Allah together</span></div>
+        <div class="spec-row"><span class="spec-label">Color Scheme</span><span class="spec-value"><div class="color-palette"><span class="palette-chip" style="background:#F7F0E3;"></span><span class="palette-name">Warm Ivory</span><span class="palette-chip" style="background:#3A6B48;"></span><span class="palette-name">Garden Green</span><span class="palette-chip" style="background:#C9A96E;"></span><span class="palette-name">Antique Gold</span></div></span></div>
+        <div class="spec-row"><span class="spec-label">Decorative</span><span class="spec-value">Botanical line art inspired by Islamic garden traditions, floating leaves, gold flower accents</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-number">03</div>
+      <div class="spec-details">
+        <h3>Lanterns of Unity — فوانيس الوحدة</h3>
+        <div class="spec-row"><span class="spec-label">Message</span><span class="spec-value">Verse of Al-'Imrān on unity upon the Sunnah — lanterns as symbols of collective light upon guidance</span></div>
+        <div class="spec-row"><span class="spec-label">Color Scheme</span><span class="spec-value"><div class="color-palette"><span class="palette-chip" style="background:#1A0A2E;"></span><span class="palette-name">Royal Purple</span><span class="palette-chip" style="background:#FFB74D;"></span><span class="palette-name">Amber Glow</span><span class="palette-chip" style="background:#C8A8D8;"></span><span class="palette-name">Soft Lavender</span></div></span></div>
+        <div class="spec-row"><span class="spec-label">Decorative</span><span class="spec-value">Three traditional fanous lanterns with inner glow, gentle sway animation, geometric accents</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-number">04</div>
+      <div class="spec-details">
+        <h3>Doors of Mercy — أبواب الرحمة</h3>
+        <div class="spec-row"><span class="spec-label">Message</span><span class="spec-value">Du'ā for the opening of mercy's doors, referencing the gate of Ar-Rayyān for those who fasted, and Tawḥīd as the source of inner peace</span></div>
+        <div class="spec-row"><span class="spec-label">Color Scheme</span><span class="spec-value"><div class="color-palette"><span class="palette-chip" style="background:#1B3C59;"></span><span class="palette-name">Midnight Blue</span><span class="palette-chip" style="background:#E8D5A8;"></span><span class="palette-name">Golden Light</span><span class="palette-chip" style="background:#A8C8E0;"></span><span class="palette-name">Celestial Blue</span></div></span></div>
+        <div class="spec-row"><span class="spec-label">Decorative</span><span class="spec-value">Andalusian pointed arch doorway, nested geometric arches, door knockers, light rays</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-number">05</div>
+      <div class="spec-details">
+        <h3>Harvest of Generosity — حصاد الكرم</h3>
+        <div class="spec-row"><span class="spec-label">Message</span><span class="spec-value">Reference to the hadīth of charity even with half a date — following the way of the best generations (Salaf as-Sālih)</span></div>
+        <div class="spec-row"><span class="spec-label">Color Scheme</span><span class="spec-value"><div class="color-palette"><span class="palette-chip" style="background:#FFF8EE;"></span><span class="palette-name">Warm Cream</span><span class="palette-chip" style="background:#8B4513;"></span><span class="palette-name">Date Brown</span><span class="palette-chip" style="background:#B46428;"></span><span class="palette-name">Copper</span><span class="palette-chip" style="background:#567D60;"></span><span class="palette-name">Palm Green</span></div></span></div>
+        <div class="spec-row"><span class="spec-label">Decorative</span><span class="spec-value">Bowl of dates, palm frond accents — evoking the Sunnah of breaking fast</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-number">06</div>
+      <div class="spec-details">
+        <h3>Masjid at Dawn — مسجد الفجر</h3>
+        <div class="spec-row"><span class="spec-label">Message</span><span class="spec-value">Emphasis on congregational Eid prayer as a confirmed Sunnah, with the Prophetic instruction to pray as he ﷺ prayed</span></div>
+        <div class="spec-row"><span class="spec-label">Color Scheme</span><span class="spec-value"><div class="color-palette"><span class="palette-chip" style="background:#1A1230;"></span><span class="palette-name">Night Indigo</span><span class="palette-chip" style="background:#D4688E;"></span><span class="palette-name">Dawn Rose</span><span class="palette-chip" style="background:#F2A560;"></span><span class="palette-name">Sunrise Amber</span><span class="palette-chip" style="background:#F7D488;"></span><span class="palette-name">Morning Gold</span></div></span></div>
+        <div class="spec-row"><span class="spec-label">Decorative</span><span class="spec-value">Masjid silhouette with dome, twin minarets, crescent finial, arched windows and doorway, dawn gradient backdrop with subtle light rays</span></div>
+      </div>
+    </div>
+
+    <div class="spec-card">
+      <div class="spec-number">07</div>
+      <div class="spec-details">
+        <h3>The Quran &amp; Dhikr — القرآن والذكر</h3>
+        <div class="spec-row"><span class="spec-label">Message</span><span class="spec-value">Quranic verse on the month of Ramadan and revelation — du'ā for the Quran to remain the light of one's heart, as understood by the Sahābah and righteous predecessors</span></div>
+        <div class="spec-row"><span class="spec-label">Color Scheme</span><span class="spec-value"><div class="color-palette"><span class="palette-chip" style="background:#0B1A12;"></span><span class="palette-name">Forest Night</span><span class="palette-chip" style="background:#1A3825;"></span><span class="palette-name">Deep Emerald</span><span class="palette-chip" style="background:#E8D5A8;"></span><span class="palette-name">Warm Gold</span><span class="palette-chip" style="background:#A8C8A0;"></span><span class="palette-name">Sage</span></div></span></div>
+        <div class="spec-row"><span class="spec-label">Decorative</span><span class="spec-value">Open Mushaf (Quran) with elegant page spread, delicate text lines, tasbīh beads accent, soft luminous glow — symbolizing the nūr of guidance</span></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ======== FOOTER ======== -->
+<footer class="collection-footer">
+  <p>Designed with reverence for the Quran, the Sunnah, and the understanding of the righteous Salaf</p>
+  <div class="brand">The Balanced Middle Path &bull; 2026</div>
+  <div class="aqeedah-note">
+    "The best of speech is the Book of Allah, and the best of guidance is the guidance of Muhammad ﷺ."
+    <br>— Sahīh Muslim
+  </div>
+</footer>
+
+<!-- ======== SAVE FUNCTIONALITY ======== -->
+<script>
+  // Toast helper
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2800);
+  }
+
+  // Overlay helpers
+  function showOverlay(text) {
+    const o = document.getElementById('saveOverlay');
+    document.getElementById('saveOverlayText').textContent = text || 'Preparing your card...';
+    o.classList.add('active');
+  }
+  function hideOverlay() {
+    document.getElementById('saveOverlay').classList.remove('active');
+  }
+
+  // Core: capture card as canvas
+  async function captureCard(cardId, scale) {
+    const el = document.getElementById(cardId);
+    if (!el) throw new Error('Card not found');
+
+    // Temporarily remove hover/selected transforms
+    const origTransform = el.style.transform;
+    el.style.transform = 'none';
+
+    // Replace inputs with styled spans so html2canvas renders the text
+    const inputs = el.querySelectorAll('.card-personal-input');
+    const originals = [];
+    inputs.forEach(input => {
+      const span = document.createElement('span');
+      span.className = 'card-personal-input';
+      span.style.display = 'inline-block';
+      span.style.borderBottom = input.style.borderBottom || getComputedStyle(input).borderBottom;
+      span.style.minWidth = '100px';
+      span.style.fontFamily = "'Amiri', serif";
+      span.style.fontSize = '0.85rem';
+      span.style.textAlign = 'center';
+      span.style.padding = '2px 4px 3px';
+      span.style.color = getComputedStyle(input).color;
+      span.style.borderBottomWidth = '1px';
+      span.style.borderBottomStyle = 'solid';
+      span.style.borderBottomColor = getComputedStyle(input).borderBottomColor;
+      span.textContent = input.value || input.placeholder;
+      if (!input.value) span.style.opacity = '0.3';
+      originals.push({ input, parent: input.parentNode, next: input.nextSibling });
+      input.parentNode.replaceChild(span, input);
+    });
+
+    const canvas = await html2canvas(el, {
+      scale: scale || 2,
+      useCORS: true,
+      backgroundColor: null,
+      logging: false,
+      width: el.offsetWidth,
+      height: el.offsetHeight,
+    });
+
+    // Restore original inputs
+    originals.forEach(({ input, parent, next }) => {
+      const span = next ? next.previousSibling || parent.lastChild : parent.lastChild;
+      if (span && span.tagName === 'SPAN') {
+        parent.replaceChild(input, span);
+      }
+    });
+
+    el.style.transform = origTransform;
+    return canvas;
+  }
+
+  // Save individual card
+  async function saveCard(cardId, format) {
+    const el = document.getElementById(cardId);
+    const name = el?.getAttribute('data-name') || cardId;
+    const safeName = name.replace(/[^a-zA-Z0-9]/g, '_');
+
+    // Disable buttons on this card
+    const wrapper = el.closest('.card-wrapper');
+    const btns = wrapper.querySelectorAll('.card-action-btn');
+    btns.forEach(b => b.disabled = true);
+
+    showOverlay(`Saving "${name}" as ${format.toUpperCase()}...`);
+
+    try {
+      const canvas = await captureCard(cardId, 3);
+
+      if (format === 'png') {
+        downloadDataURL(canvas.toDataURL('image/png'), `Eid_Mubarak_2026_${safeName}.png`);
+      } else if (format === 'jpg') {
+        downloadDataURL(canvas.toDataURL('image/jpeg', 0.95), `Eid_Mubarak_2026_${safeName}.jpg`);
+      } else if (format === 'pdf') {
+        await savePDF(canvas, `Eid_Mubarak_2026_${safeName}.pdf`);
+      }
+
+      showToast(`"${name}" saved as ${format.toUpperCase()}`);
+    } catch (err) {
+      console.error(err);
+      showToast('Save failed — please try again');
+    } finally {
+      hideOverlay();
+      btns.forEach(b => b.disabled = false);
+    }
+  }
+
+  // Generate PDF from canvas
+  async function savePDF(canvas, filename) {
+    const { jsPDF } = window.jspdf;
+
+    // Card aspect ratio 3:4
+    const pdfW = 150; // mm
+    const pdfH = 200; // mm
+
+    const pdf = new jsPDF({
+      orientation: 'portrait',
+      unit: 'mm',
+      format: [pdfW, pdfH],
+    });
+
+    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+    pdf.addImage(imgData, 'JPEG', 0, 0, pdfW, pdfH);
+    pdf.save(filename);
+  }
+
+  // Download helper
+  function downloadDataURL(dataURL, filename) {
+    const a = document.createElement('a');
+    a.href = dataURL;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  // Fill all cards with the same From/To names
+  function fillAllNames() {
+    const fromVal = document.getElementById('globalFrom').value.trim();
+    const toVal = document.getElementById('globalTo').value.trim();
+
+    document.querySelectorAll('.from-input').forEach(inp => {
+      if (fromVal) inp.value = fromVal;
+    });
+    document.querySelectorAll('.to-input').forEach(inp => {
+      if (toVal) inp.value = toVal;
+    });
+
+    if (fromVal || toVal) {
+      showToast('Names applied to all 7 cards');
+    } else {
+      showToast('Please enter at least one name');
+    }
+  }
+
+  // Allow Enter key in global fields to trigger fill
+  document.addEventListener('DOMContentLoaded', () => {
+    ['globalFrom','globalTo'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('keydown', e => {
+        if (e.key === 'Enter') fillAllNames();
+      });
+    });
+  });
+
+  // Save ALL cards
+  async function saveAllCards(format) {
+    const cardIds = ['card-1','card-2','card-3','card-4','card-5','card-6','card-7'];
+    showOverlay(`Saving all 7 cards as ${format.toUpperCase()}...`);
+
+    try {
+      for (let i = 0; i < cardIds.length; i++) {
+        const el = document.getElementById(cardIds[i]);
+        const name = el?.getAttribute('data-name') || cardIds[i];
+        const safeName = name.replace(/[^a-zA-Z0-9]/g, '_');
+
+        document.getElementById('saveOverlayText').textContent = 
+          `Saving card ${i+1} of 7: "${name}"...`;
+
+        const canvas = await captureCard(cardIds[i], 3);
+
+        if (format === 'png') {
+          downloadDataURL(canvas.toDataURL('image/png'), `Eid_Mubarak_2026_${safeName}.png`);
+        } else if (format === 'jpg') {
+          downloadDataURL(canvas.toDataURL('image/jpeg', 0.95), `Eid_Mubarak_2026_${safeName}.jpg`);
+        } else if (format === 'pdf') {
+          await savePDF(canvas, `Eid_Mubarak_2026_${safeName}.pdf`);
+        }
+
+        // Small delay between downloads
+        await new Promise(r => setTimeout(r, 600));
+      }
+      showToast(`All 7 cards saved as ${format.toUpperCase()}`);
+    } catch (err) {
+      console.error(err);
+      showToast('Some saves may have failed — please retry');
+    } finally {
+      hideOverlay();
+    }
+  }
+</script>
+
+</body>
+</html>
